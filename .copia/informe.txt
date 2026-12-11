@@ -1,4 +1,4 @@
-TAMAÑO	actualidad.html	esperado 12003, recibido 12525
+OK	actualidad.html	12003
 OK	anatomy/cit168/cit168-reward.glb.gzip.bin	114414
 OK	anatomy/cit168/manifest.json	19488
 OK	anatomy/cit168/registration-assessment.json	4249
@@ -11,14 +11,14 @@ OK	anatomy/mni/manifest.json	1037
 OK	anatomy/mni/mni152-envelope.gzip.bin	1465433
 OK	anatomy/models/brain.glb	4650816
 OK	anatomy/models/manifest.json	182710
-ERROR	anatomy/neurovascular/content.json	no se pudo descargar
-ERROR	anatomy/neurovascular/manifest.json	no se pudo descargar
+ERROR	anatomy/neurovascular/content.json	HTTP 429 / 429
+ERROR	anatomy/neurovascular/manifest.json	HTTP 429 / 429
 OK	anatomy/organui/adrenals.glb	552428
-ERROR	anatomy/organui/manifest.json	no se pudo descargar
+ERROR	anatomy/organui/manifest.json	HTTP 429 / 429
 OK	anatomy/organui/MODEL_PROVENANCE.md	6285
 OK	anatomy/README.txt	12694
 OK	anatomy/registration.txt	14980
-ERROR	anatomy/swc/manifest.json	no se pudo descargar
+ERROR	anatomy/swc/manifest.json	HTTP 429 / 429
 OK	anatomy/swc/NMO_01043.swc.txt	20844
 OK	anatomy/swc/NMO_177629.swc.txt	7886
 OK	anatomy/swc/NMO_302214.swc.txt	16878
@@ -28,12 +28,12 @@ OK	anatomy/three/addons/loaders/GLTFLoader.js	108522
 OK	anatomy/three/addons/utils/BufferGeometryUtils.js	31906
 OK	anatomy/three/LICENSE.txt	1081
 OK	anatomy/three/three.module.js	670681
-ERROR	anatomy/vascular/manifest.json	no se pudo descargar
+OK	anatomy/vascular/manifest.json	25487
 OK	atlas-editorial.css	2529
 OK	atlas-navegacion.css	9013
 OK	atlas-navegacion.js	36505
 OK	atlas-ondas.js	2315
-TAMAÑO	biblioteca-cerebro.html	esperado 5133, recibido 5655
+OK	biblioteca-cerebro.html	5133
 OK	brain-anatomia-es.js	12743
 OK	brain-anatomia-trad.js	25790
 OK	brain-anatomy-core.js	9719
@@ -63,22 +63,22 @@ OK	brain-v2.js	54938
 OK	brain-vascular.js	22937
 OK	brain.css	4470
 OK	brain.js	13857
-TAMAÑO	brodmann.html	esperado 18574, recibido 19096
+OK	brodmann.html	18574
 OK	cms.js	860
 OK	compartir/museo-cerebro.jpg	16386
-TAMAÑO	condicion-humana.de.html	esperado 11300, recibido 11822
-TAMAÑO	condicion-humana.en.html	esperado 10366, recibido 10888
-TAMAÑO	condicion-humana.fr.html	esperado 11528, recibido 12050
-TAMAÑO	condicion-humana.html	esperado 10978, recibido 11500
-TAMAÑO	condicion-humana.it.html	esperado 10971, recibido 11493
-TAMAÑO	conectividad.html	esperado 27881, recibido 28403
+OK	condicion-humana.de.html	11300
+OK	condicion-humana.en.html	10366
+OK	condicion-humana.fr.html	11528
+OK	condicion-humana.html	10978
+OK	condicion-humana.it.html	10971
+OK	conectividad.html	27881
 OK	data-lab-core.js	5285
 OK	data-lab.js	12648
-TAMAÑO	diccionario.html	esperado 30532, recibido 31054
-TAMAÑO	fisiologia.html	esperado 3195, recibido 3717
+OK	diccionario.html	30532
+OK	fisiologia.html	3195
 OK	homo-narrativus/contenido/de.txt	15440
 OK	homo-narrativus/contenido/en.txt	13084
-ERROR	homo-narrativus/contenido/enlaces.json	no se pudo descargar
+OK	homo-narrativus/contenido/enlaces.json	708
 OK	homo-narrativus/contenido/es.txt	14557
 OK	homo-narrativus/contenido/fr.txt	15729
 OK	homo-narrativus/contenido/it.txt	14368
@@ -87,7 +87,7 @@ OK	homo-narrativus/contenido/zh.txt	12206
 OK	homo-narrativus/editorial.css	7023
 OK	homo-narrativus/editorial.js	15930
 OK	homo-narrativus/imagen/resonancia.webp	174530
-TAMAÑO	index.html	esperado 16346, recibido 16868
+OK	index.html	16346
 OK	js/wix/client.js	7870
 OK	js/wix/cms-types.js	5150
 OK	js/wix/collection-store.js	8851
@@ -99,34 +99,34 @@ OK	js/wix/items-core.js	13313
 OK	js/wix/items.js	10387
 OK	js/wix/media.js	5421
 OK	js/wix/rich-content.js	8537
-TAMAÑO	laboratorio-datos.html	esperado 6364, recibido 6886
-TAMAÑO	micromundo.html	esperado 1945, recibido 2467
-TAMAÑO	moleculas.html	esperado 77079, recibido 77601
-TAMAÑO	neurovascular.html	esperado 13315, recibido 13837
-TAMAÑO	ondas.html	esperado 10974, recibido 11496
-TAMAÑO	pensamientos.de.html	esperado 31364, recibido 31886
-TAMAÑO	pensamientos.en.html	esperado 29680, recibido 30202
-TAMAÑO	pensamientos.fr.html	esperado 31697, recibido 32219
-TAMAÑO	pensamientos.html	esperado 30304, recibido 30826
-TAMAÑO	pensamientos.it.html	esperado 30562, recibido 31084
-TAMAÑO	recorridos.de.html	esperado 16312, recibido 16834
-TAMAÑO	recorridos.en.html	esperado 16114, recibido 16636
-TAMAÑO	recorridos.fr.html	esperado 16444, recibido 16966
-TAMAÑO	recorridos.html	esperado 16224, recibido 16746
-TAMAÑO	recorridos.it.html	esperado 16270, recibido 16792
-TAMAÑO	sesgos.de.html	esperado 23059, recibido 23581
-TAMAÑO	sesgos.en.html	esperado 21435, recibido 21957
-TAMAÑO	sesgos.fr.html	esperado 22955, recibido 23477
-TAMAÑO	sesgos.html	esperado 21646, recibido 22168
-TAMAÑO	sesgos.it.html	esperado 22181, recibido 22703
-TAMAÑO	subcortical.html	esperado 8242, recibido 8764
+OK	laboratorio-datos.html	6364
+OK	micromundo.html	1945
+OK	moleculas.html	77079
+OK	neurovascular.html	13315
+OK	ondas.html	10974
+OK	pensamientos.de.html	31364
+OK	pensamientos.en.html	29680
+OK	pensamientos.fr.html	31697
+OK	pensamientos.html	30304
+OK	pensamientos.it.html	30562
+OK	recorridos.de.html	16312
+OK	recorridos.en.html	16114
+OK	recorridos.fr.html	16444
+OK	recorridos.html	16224
+OK	recorridos.it.html	16270
+OK	sesgos.de.html	23059
+OK	sesgos.en.html	21435
+OK	sesgos.fr.html	22955
+OK	sesgos.html	21646
+OK	sesgos.it.html	22181
+OK	subcortical.html	8242
 OK	topbrain-data.bin	3831098
-TAMAÑO	topbrain-venas.html	esperado 139102, recibido 139624
+OK	topbrain-venas.html	139102
 OK	vascular-data.js	3441
-TAMAÑO	vascular.html	esperado 6927, recibido 7449
-TAMAÑO	VENAT_visor.html	esperado 1520530, recibido 1521052
+OK	vascular.html	6927
+OK	VENAT_visor.html	1520530
 OK	versions/v1/brain.css	4470
 OK	versions/v1/brain.js	13857
 OK	versions/v1/cms.js	860
-TAMAÑO	versions/v1/index.html	esperado 5930, recibido 6452
-Correctos: 88 · Fallos: 43
+OK	versions/v1/index.html	5930
+Correctos: 127 · Fallos: 4
