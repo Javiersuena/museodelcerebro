@@ -66,6 +66,16 @@ jobs:
           done < .copia/archivos.tsv
           echo "Correctos: $ok · Fallos: $fallos" | tee -a .copia/informe.txt
 
+      - name: Apuntar vistas previas e idiomas a museodelcerebro.com
+        run: |
+          B='https://headless-newbrtrzjoy-domingoferrandis-1410.wix-site-host.com'
+          N='https://museodelcerebro.com'
+          for f in $(cut -f1 .copia/archivos.tsv | grep '\.html$'); do
+            [ -f "$f" ] && perl -pi -e "s#(<meta property=\"og:(?:url|image)\" content=\")\Q$B\E#\${1}$N#g; s#(<link rel=\"alternate\" hreflang=\"[a-z-]+\" href=\")\Q$B\E#\${1}$N#g" "$f"
+          done
+          perl -pi -e "s#'\Q$B\E/'#'$N/'#" homo-narrativus/editorial.js
+          rm -rf .copia/servido
+
       - name: Guardar en el repositorio
         run: |
           git config user.name "github-actions[bot]"
