@@ -1,0 +1,58 @@
+name: Copiar el Museo desde Wix
+
+# Descarga los archivos publicados del Museo del Cerebro (web de Wix) y los guarda
+# en este repositorio, comprobando que cada archivo tiene el tamaño esperado.
+# Se lanza a mano desde la pestaña Actions o cuando cambia .copia/archivos.tsv.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".copia/archivos.tsv"]
+
+permissions:
+  contents: write
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar y comprobar
+        run: |
+          set -u
+          BASE="https://headless-newbrtrzjoy-domingoferrandis-1410.wix-site-host.com"
+          fallos=0
+          ok=0
+          : > .copia/informe.txt
+          while IFS=$'\t' read -r ruta bytes; do
+            [ -z "$ruta" ] && continue
+            mkdir -p "$(dirname "$ruta")"
+            if curl -fsSL --retry 3 -o "$ruta.tmp" "$BASE/$ruta"; then
+              real=$(stat -c %s "$ruta.tmp")
+              if [ "$real" = "$bytes" ]; then
+                mv "$ruta.tmp" "$ruta"
+                ok=$((ok+1))
+                echo "OK	$ruta	$real" >> .copia/informe.txt
+              else
+                rm -f "$ruta.tmp"
+                fallos=$((fallos+1))
+                echo "TAMAÑO	$ruta	esperado $bytes, recibido $real" >> .copia/informe.txt
+              fi
+            else
+              rm -f "$ruta.tmp"
+              fallos=$((fallos+1))
+              echo "ERROR	$ruta	no se pudo descargar" >> .copia/informe.txt
+            fi
+          done < .copia/archivos.tsv
+          echo "Correctos: $ok · Fallos: $fallos" | tee -a .copia/informe.txt
+          sha256sum $(cut -f1 .copia/archivos.tsv) 2>/dev/null > .copia/sha256.txt || true
+
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Copia del Museo desde la web de Wix" || echo "Sin cambios"
+          git push
