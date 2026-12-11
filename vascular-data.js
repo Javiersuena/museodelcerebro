@@ -1,0 +1,17 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+export const groups=['heart','kidney','spleen','large_intestine','liver','gallbladder','eye','uterus'];
+export const regionOf=r=>groups.find(g=>r.ancestors.includes('VH_F_blood_vasculature_of_'+g));
+export const kindOf=r=>r.materials[0]==='Arteries_Mat'?'artery':r.materials[0]==='Vein_mat'?'vein':'unknown';
+export async function sha256(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+export async function verify(b,size,hash,label){if(b.byteLength!==size)throw Error(label+': size mismatch');if(await sha256(b)!==hash)throw Error(label+': SHA-256 mismatch');return b}
+export async function getBytes(url){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),30000);try{const r=await fetch(url,{mode:'cors',credentials:'omit',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.arrayBuffer()}finally{clearTimeout(timer)}}
+export async function decodeVascular(buffer,m){const b=new Uint8Array(buffer),d=new DataView(buffer);let gz;
+ if(b[0]===0x50&&b[1]===0x4b){await verify(buffer,m.archive_bytes,m.archive_sha256,'ZIP');if(d.getUint32(0,true)!==0x04034b50||d.getUint16(6,true)!==0||d.getUint16(8,true)!==0)throw Error('Unexpected ZIP structure');const n=d.getUint16(26,true),x=d.getUint16(28,true),p=30+n+x;if(new TextDecoder().decode(b.slice(30,30+n))!==m.zip_entry||d.getUint32(18,true)!==m.gzip_bytes||p+m.gzip_bytes>b.length)throw Error('Unexpected archive entry');gz=buffer.slice(p,p+m.gzip_bytes)}
+ else if(b[0]===31&&b[1]===139)gz=buffer;
+ else return verify(buffer,m.glb_bytes,m.glb_sha256,'GLB');
+ await verify(gz,m.gzip_bytes,m.gzip_sha256,'GZIP');const out=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return verify(out,m.glb_bytes,m.glb_sha256,'GLB');}
+export async function parseVascular(glb,m){await verify(glb,m.glb_bytes,m.glb_sha256,'GLB');const {scene}=await new GLTFLoader().parseAsync(glb,'');scene.updateMatrixWorld(true);const meshes=new Map();let vertices=0,triangles=0;
+ scene.traverse(o=>{if(!o.isMesh)return;if(meshes.has(o.name))throw Error('Duplicate mesh '+o.name);const r=m.models.find(x=>x.name===o.name),p=o.geometry.attributes.position,t=(o.geometry.index?.count||p.count)/3;if(!r||p.count!==r.vertices||t!==r.triangles||!p.array.every(Number.isFinite)||!regionOf(r)||kindOf(r)==='unknown'||o.material.name!==r.materials[0])throw Error('Invalid mesh '+o.name);let a=[],parent=o.parent;while(parent){if(parent.name)a.push(parent.name);parent=parent.parent}if(r.ancestors.some(n=>!a.includes(n)))throw Error('Unexpected parent '+o.name);meshes.set(o.name,o);vertices+=p.count;triangles+=t});
+ const bounds=new T.Box3().setFromObject(scene);if(meshes.size!==m.mesh_count||vertices!==m.vertices||triangles!==m.triangles||!bounds.min.toArray().every((n,i)=>Math.abs(n-m.bounds_m[0][i])<1e-6)||!bounds.max.toArray().every((n,i)=>Math.abs(n-m.bounds_m[1][i])<1e-6))throw Error('Geometry totals/bounds mismatch');return {scene,meshes,vertices,triangles,bounds};}
+export function disposeScene(root){const geos=new Set(),mats=new Set();root?.traverse(o=>{if(o.isMesh){geos.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])mats.add(m)}});for(const g of geos)g.dispose();for(const m of mats)m?.dispose()}
