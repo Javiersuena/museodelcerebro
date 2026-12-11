@@ -112,7 +112,7 @@ function atlasGuide(copy, language) {
     'https://headless-eudgutocmej-domingoferrandis-1410.wix-site-host.com/',
     'https://headless-onenpshbodh-domingoferrandis-1410.wix-site-host.com/',
     'https://headless-jkobjftogrv-domingoferrandis-1410.wix-site-host.com/',
-    'https://headless-newbrtrzjoy-domingoferrandis-1410.wix-site-host.com/',
+    'https://museodelcerebro.com/',
     'https://headless-ojootaiznvt-domingoferrandis-1410.wix-site-host.com/'
   ];
   const nav = element('nav', '', {class:'atlas-guide-links', 'aria-labelledby':'hn-postscript-guide'});
