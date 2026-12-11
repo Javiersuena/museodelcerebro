@@ -33,7 +33,12 @@ jobs:
           while IFS=$'\t' read -r ruta bytes; do
             [ -z "$ruta" ] && continue
             mkdir -p "$(dirname "$ruta")"
-            codigo=$(curl -sSL --retry 3 -A "$UA" -o "$ruta.tmp" -w '%{http_code}' "$BASE/$ruta")
+            sleep 0.4
+            for intento in 1 2 3 4; do
+              codigo=$(curl -sSL --retry 3 -A "$UA" -o "$ruta.tmp" -w '%{http_code}' "$BASE/$ruta")
+              [ "$codigo" = "429" ] || break
+              sleep $((intento * 15))
+            done
             if [ "$codigo" != "200" ]; then
               codigo2=$(curl -sSL --retry 3 -A "$UA" -o "$ruta.tmp" -w '%{http_code}' "$BASE/$ruta?v=copia")
               if [ "$codigo2" != "200" ]; then
