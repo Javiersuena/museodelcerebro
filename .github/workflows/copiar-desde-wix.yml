@@ -2,13 +2,15 @@ name: Copiar el Museo desde Wix
 
 # Descarga los archivos publicados del Museo del Cerebro (web de Wix) y los guarda
 # en este repositorio, comprobando que cada archivo tiene el tamaño esperado.
+# Wix añade al servir cada página HTML un <script id="wix-site-script">; se quita
+# antes de comparar, porque no forma parte del archivo original.
 # Se lanza a mano desde la pestaña Actions o cuando cambia .copia/archivos.tsv.
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".copia/archivos.tsv"]
+    paths: [".copia/archivos.tsv", ".github/workflows/copiar-desde-wix.yml"]
 
 permissions:
   contents: write
@@ -23,31 +25,41 @@ jobs:
         run: |
           set -u
           BASE="https://headless-newbrtrzjoy-domingoferrandis-1410.wix-site-host.com"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
           fallos=0
           ok=0
+          mkdir -p .copia/servido
           : > .copia/informe.txt
           while IFS=$'\t' read -r ruta bytes; do
             [ -z "$ruta" ] && continue
             mkdir -p "$(dirname "$ruta")"
-            if curl -fsSL --retry 3 -o "$ruta.tmp" "$BASE/$ruta"; then
-              real=$(stat -c %s "$ruta.tmp")
-              if [ "$real" = "$bytes" ]; then
-                mv "$ruta.tmp" "$ruta"
-                ok=$((ok+1))
-                echo "OK	$ruta	$real" >> .copia/informe.txt
-              else
+            codigo=$(curl -sSL --retry 3 -A "$UA" -o "$ruta.tmp" -w '%{http_code}' "$BASE/$ruta")
+            if [ "$codigo" != "200" ]; then
+              codigo2=$(curl -sSL --retry 3 -A "$UA" -o "$ruta.tmp" -w '%{http_code}' "$BASE/$ruta?v=copia")
+              if [ "$codigo2" != "200" ]; then
                 rm -f "$ruta.tmp"
                 fallos=$((fallos+1))
-                echo "TAMAÑO	$ruta	esperado $bytes, recibido $real" >> .copia/informe.txt
+                echo "ERROR	$ruta	HTTP $codigo / $codigo2" >> .copia/informe.txt
+                continue
               fi
+            fi
+            case "$ruta" in
+              *.html)
+                cp "$ruta.tmp" ".copia/servido/$(echo "$ruta" | tr '/' '_')"
+                perl -0pi -e 's#<script id="wix-site-script".*?</script>##s' "$ruta.tmp" ;;
+            esac
+            real=$(stat -c %s "$ruta.tmp")
+            if [ "$real" = "$bytes" ]; then
+              mv "$ruta.tmp" "$ruta"
+              ok=$((ok+1))
+              echo "OK	$ruta	$real" >> .copia/informe.txt
             else
-              rm -f "$ruta.tmp"
+              mv "$ruta.tmp" ".copia/servido/$(echo "$ruta" | tr '/' '_').diferente"
               fallos=$((fallos+1))
-              echo "ERROR	$ruta	no se pudo descargar" >> .copia/informe.txt
+              echo "TAMAÑO	$ruta	esperado $bytes, recibido $real" >> .copia/informe.txt
             fi
           done < .copia/archivos.tsv
           echo "Correctos: $ok · Fallos: $fallos" | tee -a .copia/informe.txt
-          sha256sum $(cut -f1 .copia/archivos.tsv) 2>/dev/null > .copia/sha256.txt || true
 
       - name: Guardar en el repositorio
         run: |
