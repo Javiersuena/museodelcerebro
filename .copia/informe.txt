@@ -11,14 +11,14 @@ OK	anatomy/mni/manifest.json	1037
 OK	anatomy/mni/mni152-envelope.gzip.bin	1465433
 OK	anatomy/models/brain.glb	4650816
 OK	anatomy/models/manifest.json	182710
-ERROR	anatomy/neurovascular/content.json	HTTP 429 / 429
-ERROR	anatomy/neurovascular/manifest.json	HTTP 429 / 429
+OK	anatomy/neurovascular/content.json	51577
+OK	anatomy/neurovascular/manifest.json	20839
 OK	anatomy/organui/adrenals.glb	552428
-ERROR	anatomy/organui/manifest.json	HTTP 429 / 429
+OK	anatomy/organui/manifest.json	5809
 OK	anatomy/organui/MODEL_PROVENANCE.md	6285
 OK	anatomy/README.txt	12694
 OK	anatomy/registration.txt	14980
-ERROR	anatomy/swc/manifest.json	HTTP 429 / 429
+OK	anatomy/swc/manifest.json	5850
 OK	anatomy/swc/NMO_01043.swc.txt	20844
 OK	anatomy/swc/NMO_177629.swc.txt	7886
 OK	anatomy/swc/NMO_302214.swc.txt	16878
@@ -129,4 +129,4 @@ OK	versions/v1/brain.css	4470
 OK	versions/v1/brain.js	13857
 OK	versions/v1/cms.js	860
 OK	versions/v1/index.html	5930
-Correctos: 127 · Fallos: 4
+Correctos: 131 · Fallos: 0
